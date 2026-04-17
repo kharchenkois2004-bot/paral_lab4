@@ -1,0 +1,33 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: build all",
+            "command": "cl.exe",
+            "args": [
+                "/Zi",
+                "/EHsc",
+                "/nologo",
+                "/std:c++17",
+                "/openmp", 
+                "/D_CRT_SECURE_NO_WARNINGS",
+                "/Fe${workspaceFolder}\\main.exe",
+                "${workspaceFolder}\\*.cpp",
+                "-I", "C:\\Program Files\\curl\\curl-8.19.0\\include",
+                "/link",
+                "/libpath:C:\\Program Files\\curl\\curl-8.19.0\\build\\lib\\Release",
+                "libcurl_imp.lib"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [ "$msCompile" ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Компиляция всех cpp файлов с libcurl"
+        }
+    ],
+    "version": "2.0.0"
+}
